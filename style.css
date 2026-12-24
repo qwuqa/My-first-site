@@ -63,7 +63,7 @@ body {
   object-fit: contain;
   opacity: 0; visibility: hidden;
 }
-.pic--idle { opacity: 1; visibility: visible; }
+.pic--idle { visibility: visible; }
 
 
 .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -89,11 +89,11 @@ body {
 
 #state-feed:checked ~ .toy .pic--feed,
 #state-pet:checked ~ .toy .pic--pet,
-#state-play:checked ~ .toy .pic--play { opacity: 1; visibility: visible; }
+#state-play:checked ~ .toy .pic--play { visibility: visible; }
 
 #state-feed:checked ~ .toy .pic--idle,
 #state-pet:checked ~ .toy .pic--idle,
-#state-play:checked ~ .toy .pic--idle { opacity: 0; visibility: hidden; }
+#state-play:checked ~ .toy .pic--idle { visibility: hidden; }
 
 #state-feed:checked ~ .toy .dog-pics { animation: chew .7s ease-in-out infinite; }
 #state-pet:checked ~ .toy .dog-pics { animation: wiggle 1.4s ease-in-out infinite; }
