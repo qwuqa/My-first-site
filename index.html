@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Собачка</title>
+  <link rel="icon" href="heart.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <input class="hidden-state" type="radio" name="care" id="state-idle" checked>
+  <input class="hidden-state" type="radio" name="care" id="state-feed">
+  <input class="hidden-state" type="radio" name="care" id="state-pet">
+  <input class="hidden-state" type="radio" name="care" id="state-play">
+
+  <main class="toy">
+    <h1 class="sr-only">Собачка</h1>
+
+    <div class="card">
+      <div class="stage">
+
+        <div class="dog-pics">
+          <img class="dog-pic pic--idle" src="dog-idle.png" alt="Собачка обычная">
+          <img class="dog-pic pic--feed" src="dog-feed.png" alt="Собачка сытая">
+          <img class="dog-pic pic--pet"  src="dog-happy.png" alt="Собачка радостная">
+          <img class="dog-pic pic--play" src="dog-play.png" alt="Собачка игривая">
+        </div>
+
+      </div>
+    </div>
+
+    <div class="buttons">
+      <label class="btn btn--feed" for="state-feed"><span class="ico ico--bone" aria-hidden="true"></span>Покормить</label>
+      <label class="btn btn--pet" for="state-pet"><span class="ico ico--heart" aria-hidden="true"></span>Погладить</label>
+      <label class="btn btn--play" for="state-play"><span class="ico ico--ball" aria-hidden="true"></span>Поиграть</label>
+      <label class="btn btn--reset" for="state-idle"><span class="ico ico--reset" aria-hidden="true"></span>Сброс</label>
+    </div>
+  </main>
+
+</body>
+</html>

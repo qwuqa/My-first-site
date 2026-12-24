@@ -1,0 +1,120 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  color: #6b4a52;
+  font-family: 'Comfortaa', 'Segoe UI';
+  background-color: #ffdbe7;
+  background-image: radial-gradient(#ffc9da 2.5px, transparent 2.5px);
+  background-size: 26px 26px;
+}
+
+.hidden-state { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.ico {
+  display: block; width: 30px; height: 30px;
+  background-repeat: no-repeat; background-position: center; background-size: contain;
+}
+.ico--bone  { background-image: url("bone.png"); }
+.ico--heart { background-image: url("heart.png"); }
+.ico--ball  { background-image: url("ball.png"); }
+.ico--reset { background-image: url("reset.png"); }
+
+.toy { width: min(92vw, 500px); display: flex; flex-direction: column; gap: 18px; }
+
+.card {
+  position: relative; overflow: hidden;
+  width: 100%; aspect-ratio: 1 / 1;
+  background: #fffdfa;
+  border: 3px solid #e7a9bc; border-radius: 26px;
+  padding: 24px;
+}
+.card::before {
+  content: ""; position: absolute; inset: 10px;
+  border: 2px dashed #f2c3d2; border-radius: 18px;
+  pointer-events: none;
+}
+
+.stage {
+  position: relative; width: 100%; height: 100%;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.stage::after {  
+  content: ""; position: absolute; bottom: 18px; left: 14%; z-index: 0;
+  width: 72%; height: 26px;
+  background: #ffe4ec; border: 2px dashed #f3b6c8; border-radius: 50%;
+}
+
+
+.dog-pics {
+  position: relative; z-index: 1; left: 24px;
+  width: min(96%, 400px); aspect-ratio: 1 / 1;
+  margin-bottom: -10px;
+  transform-origin: bottom center;
+  animation: breathe 3.4s ease-in-out infinite;
+  mix-blend-mode: multiply;   
+}
+.dog-pic {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain;
+  opacity: 0; visibility: hidden;
+}
+.pic--idle { opacity: 1; visibility: visible; }
+
+
+.buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.btn {   
+  text-align: center; cursor: pointer; user-select: none;
+  font-weight: 700; font-size: 13px; line-height: 1.4; color: #6b4a52;
+  border: 2px solid #d98ba3; border-radius: 16px;
+  padding: 12px 6px;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.btn .ico { margin: 0 auto 6px; }
+.btn--feed { background: #ffe9b8; border-color: #e6c07a; }
+.btn--pet { background: #ffd6e2; border-color: #e79fb4; }
+.btn--play { background: #e4f7c8; border-color: #a8d46a; }
+.btn--reset { background: #fffdfa; border-color: #d9c7c0; }
+.btn:hover { transform: translateY(-2px); }
+.btn--feed:hover { background: #ffdf9a; }
+.btn--pet:hover { background: #ffc4d6; }
+.btn--play:hover { background: #d7f2ae; }
+.btn--reset:hover { background: #fff1f5; }
+.btn:active { transform: translateY(1px); }
+
+
+#state-feed:checked ~ .toy .pic--feed,
+#state-pet:checked ~ .toy .pic--pet,
+#state-play:checked ~ .toy .pic--play { opacity: 1; visibility: visible; }
+
+#state-feed:checked ~ .toy .pic--idle,
+#state-pet:checked ~ .toy .pic--idle,
+#state-play:checked ~ .toy .pic--idle { opacity: 0; visibility: hidden; }
+
+#state-feed:checked ~ .toy .dog-pics { animation: chew .7s ease-in-out infinite; }
+#state-pet:checked ~ .toy .dog-pics { animation: wiggle 1.4s ease-in-out infinite; }
+#state-play:checked ~ .toy .dog-pics { animation: hop .8s ease-in-out infinite; }
+
+
+#state-feed:checked ~ .toy .btn--feed { background: #ffd98f; border-style: dashed; border-color: #c99a45; }
+#state-pet:checked ~ .toy .btn--pet { background: #ffb9cd; border-style: dashed; border-color: #c76e8c; }
+#state-play:checked ~ .toy .btn--play { background: #c7ea92; border-style: dashed; border-color: #7fb840; }
+#state-idle:checked ~ .toy .btn--reset { background: #ffe9f0; border-style: dashed; border-color: #c99aa8; }
+
+
+@keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes chew { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .96); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+
+@media (max-width: 420px) {
+  .buttons { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .btn { font-size: 12px; padding: 10px 4px; }
+  .btn .ico { width: 26px; height: 26px; }
+  .card { padding: 18px; }
+  .dog-pics { width: 96%; left: 14px; margin-bottom: 0; }
+}
